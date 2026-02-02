@@ -3,19 +3,41 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pi
 
 // ─── DATA ───────────────────────────────────────────────────────────────────
 
+const TECHNICAL_METHODS = [
+  "StyleGAN",
+  "GAN (Custom)",
+  "Diffusion Models",
+  "LoRA",
+  "DreamBooth",
+  "Textual Inversion",
+  "Custom Neural Networks",
+  "Reinforcement Learning",
+  "Computer Vision",
+  "NLP/Voice Synthesis",
+];
+
+const MEDIUM_TAXONOMY = [
+  "Generative (GAN-based)",
+  "Data Sculpture",
+  "Embodied AI",
+  "Critical AI",
+  "Bio-AI",
+  "Diffusion-era",
+];
+
 const ARTISTS = [
-  { name: "Refik Anadol", birth: 1985, origin: "Istanbul, Turkey", based: "Los Angeles, USA", tier: 1, medium: ["Data Visualization", "Immersive Installation", "Neural Networks"], gallery: ["Independent (Refik Anadol Studio)", "Pilevneli Gallery (early)"], museums: ["MoMA", "Guggenheim Bilbao", "Centre Pompidou", "Hermitage", "Walt Disney Concert Hall", "Whitney (commission)"], topPrice: 1380000, priceLabel: "$1.38M", awards: [], curatorial: ["Paola Antonelli", "Michelle Kuo"], website: "refikanadol.com", role: "Co-founder, Dataland (first AI art museum)" },
-  { name: "Anna Ridler", birth: 1985, origin: "London, UK", based: "London, UK", tier: 1, medium: ["GANs", "Custom Datasets", "Photography", "Video"], gallery: ["Galerie Nagel Draxler", "Nguyen Wahed", "Avant Arte"], museums: ["V&A", "Barbican", "Centre Pompidou", "HeK Basel", "ZKM Karlsruhe", "Times Square Arts"], topPrice: null, priceLabel: "Gallery", awards: ["DARE Art Prize", "Ars Electronica Honorary Mention", "Digital Art Award 2025"], curatorial: ["Luba Elliott"], website: "annaridler.com", role: "Dataset-as-artwork pioneer" },
-  { name: "Sougwen Chung", birth: 1985, origin: "Chinese-Canadian", based: "London, UK", tier: 1, medium: ["Human-Robot Collaboration", "Neural Networks", "Performance", "Installation"], gallery: ["HOFA Gallery", "Gazelli Art House", "Gillian Jason Gallery"], museums: ["V&A", "EMMA Finland", "Vancouver Art Gallery", "National Art Center Tokyo", "ArtScience Museum Singapore", "The New Museum"], topPrice: 25200, priceLabel: "$25.2K", awards: ["TIME 100 Most Influential in AI", "Lumen Prize", "Woman of the Year Monaco"], curatorial: [], website: "sougwen.com", role: "Human-machine collaboration pioneer" },
-  { name: "Mario Klingemann", birth: 1970, origin: "Laatzen, Germany", based: "Munich, Germany", tier: 1, medium: ["GANs", "StyleGAN", "Generative Algorithms", "Code Art"], gallery: ["Onkaos"], museums: ["Centre Pompidou", "Barbican", "Hermitage", "MoMA", "Metropolitan Museum", "Photographers Gallery"], topPrice: 40000, priceLabel: "£30-40K est.", awards: ["Lumen Prize Gold 2018", "British Library Labs Award"], curatorial: [], website: "quasimondo.com", role: "Google Arts & Culture Resident (2015-18)" },
-  { name: "Helena Sarin", birth: null, origin: "Unknown", based: "New Jersey, USA", tier: 1, medium: ["GANs", "StyleGAN", "Watercolor", "Ceramics (#potteryGAN)"], gallery: ["Gazelli Art House", "AOTM Gallery"], museums: ["NVIDIA AI Art Gallery"], topPrice: null, priceLabel: "Gallery", awards: [], curatorial: [], website: "@NeuralBricolage", role: "Former Bell Labs engineer" },
-  { name: "Sofia Crespo", birth: null, origin: "Argentina", based: "Lisbon, Portugal", tier: 1, medium: ["Neural Networks", "Biology-Inspired AI", "Generative Models"], gallery: ["Entangled Others Studio", "Nguyen Wahed"], museums: ["Buffalo AKG", "V&A", "Times Square Arts", "Moody Center (Rice)", "Power Station of Art Shanghai", "Serralves"], topPrice: null, priceLabel: "Gallery", awards: ["AI Newcomer Award", "Digital Art Award 2025"], curatorial: ["Luba Elliott"], website: "sofiacrespo.com", role: "Bio-AI art pioneer" },
-  { name: "Memo Akten", birth: null, origin: "UK", based: "UK", tier: 1, medium: ["Multi-channel Video", "AI", "Computational Art", "Sound", "Performance"], gallery: ["Kate Vass Galerie"], museums: ["ACMI Melbourne", "Venice Biennale 2024", "Whitney (commission)", "Barbican", "Grand Palais", "Mori Art Museum"], topPrice: null, priceLabel: "Institutional", awards: ["Prix Ars Electronica Golden Nica", "Hellman Fellowship"], curatorial: [], website: "memo.tv", role: "Professor, Goldsmiths University" },
-  { name: "Trevor Paglen", birth: 1974, origin: "Maryland, USA", based: "New York & Berlin", tier: 1, medium: ["Photography", "Sculpture", "Installation", "ML Critique"], gallery: ["Pace Gallery", "Metro Pictures", "Altman Siegel"], museums: ["Smithsonian", "Barbican", "Carnegie Museum", "San José Museum of Art", "Tate", "MoMA", "SFMOMA", "LACMA"], topPrice: null, priceLabel: "Gallery (Pace)", awards: [], curatorial: ["Kate Crawford"], website: "paglen.studio", role: "ImageNet Roulette co-creator" },
-  { name: "Claire Silver", birth: null, origin: "USA", based: "USA", tier: 1, medium: ["AI-Collaborative Art", "Oil", "Acrylic", "Collage", "Digital"], gallery: ["AOTM Gallery", "WME (talent agency)"], museums: ["LACMA"], topPrice: 44100, priceLabel: "$44.1K", awards: [], curatorial: [], website: "clairesilver.com", role: "Anonymous AI-collaborative artist" },
-  { name: "Holly Herndon & Mat Dryhurst", birth: null, origin: "USA/UK", based: "Berlin", tier: 2, medium: ["Sound Art", "AI Vocals", "ML", "Installation"], gallery: ["Independent"], museums: ["Whitney Biennial 2024", "Centre Pompidou", "Tribeca Festival"], topPrice: 94500, priceLabel: "$94.5K", awards: [], curatorial: ["Marcella Lista"], website: "hollyherndon.com", role: "Training data ethics advocates" },
-  { name: "Gene Kogan", birth: null, origin: "USA", based: "USA", tier: 2, medium: ["StyleGAN", "Neural Networks", "Generative Art", "Open-Source Tools"], gallery: ["Independent"], museums: [], topPrice: null, priceLabel: "N/A", awards: [], curatorial: [], website: "genekogan.com", role: "ML4A creator, Abraham AI co-founder" },
-  { name: "Robbie Barrat", birth: 2000, origin: "West Virginia, USA", based: "USA", tier: 2, medium: ["GANs", "Neural Networks", "Open-Source Code"], gallery: ["Independent"], museums: [], topPrice: null, priceLabel: "N/A", awards: [], curatorial: [], website: "robbiebarrat.github.io", role: "Open-source GAN code author (Belamy controversy)" },
+  { name: "Refik Anadol", birth: 1985, origin: "Istanbul, Turkey", based: "Los Angeles, USA", tier: 1, medium: ["Data Visualization", "Immersive Installation", "Neural Networks"], technicalMethods: ["Custom Neural Networks", "GAN (Custom)", "Computer Vision"], mediumTaxonomy: ["Data Sculpture"], gallery: ["Independent (Refik Anadol Studio)", "Pilevneli Gallery (early)"], museums: ["MoMA", "Guggenheim Bilbao", "Centre Pompidou", "Hermitage", "Walt Disney Concert Hall", "Whitney (commission)"], topPrice: 1380000, priceLabel: "$1.38M", awards: [], curatorial: ["Paola Antonelli", "Michelle Kuo"], website: "refikanadol.com", role: "Co-founder, Dataland (first AI art museum)" },
+  { name: "Anna Ridler", birth: 1985, origin: "London, UK", based: "London, UK", tier: 1, medium: ["GANs", "Custom Datasets", "Photography", "Video"], technicalMethods: ["GAN (Custom)", "StyleGAN"], mediumTaxonomy: ["Generative (GAN-based)", "Data Sculpture"], gallery: ["Galerie Nagel Draxler", "Nguyen Wahed", "Avant Arte"], museums: ["V&A", "Barbican", "Centre Pompidou", "HeK Basel", "ZKM Karlsruhe", "Times Square Arts"], topPrice: null, priceLabel: "Gallery", awards: ["DARE Art Prize", "Ars Electronica Honorary Mention", "Digital Art Award 2025"], curatorial: ["Luba Elliott"], website: "annaridler.com", role: "Dataset-as-artwork pioneer" },
+  { name: "Sougwen Chung", birth: 1985, origin: "Chinese-Canadian", based: "London, UK", tier: 1, medium: ["Human-Robot Collaboration", "Neural Networks", "Performance", "Installation"], technicalMethods: ["Custom Neural Networks", "Reinforcement Learning", "Computer Vision"], mediumTaxonomy: ["Embodied AI"], gallery: ["HOFA Gallery", "Gazelli Art House", "Gillian Jason Gallery"], museums: ["V&A", "EMMA Finland", "Vancouver Art Gallery", "National Art Center Tokyo", "ArtScience Museum Singapore", "The New Museum"], topPrice: 25200, priceLabel: "$25.2K", awards: ["TIME 100 Most Influential in AI", "Lumen Prize", "Woman of the Year Monaco"], curatorial: [], website: "sougwen.com", role: "Human-machine collaboration pioneer" },
+  { name: "Mario Klingemann", birth: 1970, origin: "Laatzen, Germany", based: "Munich, Germany", tier: 1, medium: ["GANs", "StyleGAN", "Generative Algorithms", "Code Art"], technicalMethods: ["StyleGAN", "GAN (Custom)", "Custom Neural Networks"], mediumTaxonomy: ["Generative (GAN-based)"], gallery: ["Onkaos"], museums: ["Centre Pompidou", "Barbican", "Hermitage", "MoMA", "Metropolitan Museum", "Photographers Gallery"], topPrice: 40000, priceLabel: "£30-40K est.", awards: ["Lumen Prize Gold 2018", "British Library Labs Award"], curatorial: [], website: "quasimondo.com", role: "Google Arts & Culture Resident (2015-18)" },
+  { name: "Helena Sarin", birth: null, origin: "Unknown", based: "New Jersey, USA", tier: 1, medium: ["GANs", "StyleGAN", "Watercolor", "Ceramics (#potteryGAN)"], technicalMethods: ["StyleGAN", "GAN (Custom)", "LoRA"], mediumTaxonomy: ["Generative (GAN-based)"], gallery: ["Gazelli Art House", "AOTM Gallery"], museums: ["NVIDIA AI Art Gallery"], topPrice: null, priceLabel: "Gallery", awards: [], curatorial: [], website: "@NeuralBricolage", role: "Former Bell Labs engineer" },
+  { name: "Sofia Crespo", birth: null, origin: "Argentina", based: "Lisbon, Portugal", tier: 1, medium: ["Neural Networks", "Biology-Inspired AI", "Generative Models"], technicalMethods: ["GAN (Custom)", "StyleGAN", "Diffusion Models"], mediumTaxonomy: ["Bio-AI", "Generative (GAN-based)"], gallery: ["Entangled Others Studio", "Nguyen Wahed"], museums: ["Buffalo AKG", "V&A", "Times Square Arts", "Moody Center (Rice)", "Power Station of Art Shanghai", "Serralves"], topPrice: null, priceLabel: "Gallery", awards: ["AI Newcomer Award", "Digital Art Award 2025"], curatorial: ["Luba Elliott"], website: "sofiacrespo.com", role: "Bio-AI art pioneer" },
+  { name: "Memo Akten", birth: null, origin: "UK", based: "UK", tier: 1, medium: ["Multi-channel Video", "AI", "Computational Art", "Sound", "Performance"], technicalMethods: ["Custom Neural Networks", "GAN (Custom)", "Computer Vision"], mediumTaxonomy: ["Generative (GAN-based)", "Critical AI"], gallery: ["Kate Vass Galerie"], museums: ["ACMI Melbourne", "Venice Biennale 2024", "Whitney (commission)", "Barbican", "Grand Palais", "Mori Art Museum"], topPrice: null, priceLabel: "Institutional", awards: ["Prix Ars Electronica Golden Nica", "Hellman Fellowship"], curatorial: [], website: "memo.tv", role: "Professor, Goldsmiths University" },
+  { name: "Trevor Paglen", birth: 1974, origin: "Maryland, USA", based: "New York & Berlin", tier: 1, medium: ["Photography", "Sculpture", "Installation", "ML Critique"], technicalMethods: ["Computer Vision", "Custom Neural Networks"], mediumTaxonomy: ["Critical AI"], gallery: ["Pace Gallery", "Metro Pictures", "Altman Siegel"], museums: ["Smithsonian", "Barbican", "Carnegie Museum", "San José Museum of Art", "Tate", "MoMA", "SFMOMA", "LACMA"], topPrice: null, priceLabel: "Gallery (Pace)", awards: [], curatorial: ["Kate Crawford"], website: "paglen.studio", role: "ImageNet Roulette co-creator" },
+  { name: "Claire Silver", birth: null, origin: "USA", based: "USA", tier: 1, medium: ["AI-Collaborative Art", "Oil", "Acrylic", "Collage", "Digital"], technicalMethods: ["Diffusion Models", "LoRA", "Textual Inversion"], mediumTaxonomy: ["Diffusion-era"], gallery: ["AOTM Gallery", "WME (talent agency)"], museums: ["LACMA"], topPrice: 44100, priceLabel: "$44.1K", awards: [], curatorial: [], website: "clairesilver.com", role: "Anonymous AI-collaborative artist" },
+  { name: "Holly Herndon & Mat Dryhurst", birth: null, origin: "USA/UK", based: "Berlin", tier: 2, medium: ["Sound Art", "AI Vocals", "ML", "Installation"], technicalMethods: ["Custom Neural Networks", "NLP/Voice Synthesis"], mediumTaxonomy: ["Critical AI", "Generative (GAN-based)"], gallery: ["Independent"], museums: ["Whitney Biennial 2024", "Centre Pompidou", "Tribeca Festival"], topPrice: 94500, priceLabel: "$94.5K", awards: [], curatorial: ["Marcella Lista"], website: "hollyherndon.com", role: "Training data ethics advocates" },
+  { name: "Gene Kogan", birth: null, origin: "USA", based: "USA", tier: 2, medium: ["StyleGAN", "Neural Networks", "Generative Art", "Open-Source Tools"], technicalMethods: ["StyleGAN", "GAN (Custom)", "Custom Neural Networks"], mediumTaxonomy: ["Generative (GAN-based)"], gallery: ["Independent"], museums: [], topPrice: null, priceLabel: "N/A", awards: [], curatorial: [], website: "genekogan.com", role: "ML4A creator, Abraham AI co-founder" },
+  { name: "Robbie Barrat", birth: 2000, origin: "West Virginia, USA", based: "USA", tier: 2, medium: ["GANs", "Neural Networks", "Open-Source Code"], technicalMethods: ["GAN (Custom)", "StyleGAN"], mediumTaxonomy: ["Generative (GAN-based)"], gallery: ["Independent"], museums: [], topPrice: null, priceLabel: "N/A", awards: [], curatorial: [], website: "robbiebarrat.github.io", role: "Open-source GAN code author (Belamy controversy)" },
 ];
 
 const GALLERIES = [
@@ -164,6 +186,19 @@ function MediumTag({ text }) {
   return <span style={{ display: "inline-block", padding: "2px 8px", borderRadius: 4, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: "#9A9A8A", fontSize: 11, marginRight: 4, marginBottom: 4 }}>{text}</span>;
 }
 
+function TaxonomyBadge({ taxonomy }) {
+  const colors = {
+    "Generative (GAN-based)": { bg: "rgba(232,168,56,0.12)", fg: "#D0A040" },
+    "Data Sculpture": { bg: "rgba(124,158,178,0.12)", fg: "#7C9EB2" },
+    "Embodied AI": { bg: "rgba(180,120,180,0.12)", fg: "#B080B0" },
+    "Critical AI": { bg: "rgba(200,100,100,0.12)", fg: "#C08080" },
+    "Bio-AI": { bg: "rgba(100,180,120,0.12)", fg: "#70B080" },
+    "Diffusion-era": { bg: "rgba(180,140,100,0.12)", fg: "#B89060" },
+  };
+  const c = colors[taxonomy] || { bg: "rgba(255,255,255,0.06)", fg: "#8A8A7A" };
+  return <span style={{ display: "inline-block", padding: "2px 8px", borderRadius: 4, background: c.bg, color: c.fg, fontSize: 10, fontWeight: 500, marginRight: 4 }}>{taxonomy}</span>;
+}
+
 function SectionTitle({ children, sub }) {
   return (
     <div style={{ marginBottom: 24 }}>
@@ -186,6 +221,9 @@ function ArtistCard({ artist, onClick }) {
         <TierBadge tier={artist.tier} />
       </div>
       <div style={{ fontSize: 12, color: "#8A8A7A", marginBottom: 8, fontStyle: "italic" }}>{artist.role}</div>
+      <div style={{ display: "flex", flexWrap: "wrap", marginBottom: 8 }}>
+        {artist.mediumTaxonomy.slice(0, 2).map(t => <TaxonomyBadge key={t} taxonomy={t} />)}
+      </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 0, marginBottom: 10 }}>
         {artist.medium.slice(0, 3).map(m => <MediumTag key={m} text={m} />)}
         {artist.medium.length > 3 && <MediumTag text={`+${artist.medium.length - 3}`} />}
@@ -212,6 +250,18 @@ function ArtistDetail({ artist, onClose }) {
           <div><span style={{ color: "#6A6A5A" }}>Origin:</span> <span style={{ color: "#B0ADA4" }}>{artist.origin}</span></div>
           {artist.birth && <div><span style={{ color: "#6A6A5A" }}>Born:</span> <span style={{ color: "#B0ADA4" }}>{artist.birth}</span></div>}
           {artist.website && <div><span style={{ color: "#6A6A5A" }}>Web:</span> <span style={{ color: "#E8A838" }}>{artist.website}</span></div>}
+        </div>
+        <div style={{ marginBottom: 16 }}>
+          <div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: 1.5, color: "#6A6A5A", marginBottom: 6 }}>Medium Taxonomy</div>
+          <div style={{ display: "flex", flexWrap: "wrap" }}>{artist.mediumTaxonomy.map(t => <TaxonomyBadge key={t} taxonomy={t} />)}</div>
+        </div>
+        <div style={{ marginBottom: 16 }}>
+          <div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: 1.5, color: "#6A6A5A", marginBottom: 6 }}>Technical Methods</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+            {artist.technicalMethods.map(m => (
+              <span key={m} style={{ display: "inline-block", padding: "3px 10px", borderRadius: 4, background: "rgba(124,158,178,0.1)", border: "1px solid rgba(124,158,178,0.15)", color: "#7C9EB2", fontSize: 11, fontFamily: "'JetBrains Mono', monospace" }}>{m}</span>
+            ))}
+          </div>
         </div>
         <div style={{ marginBottom: 16 }}>
           <div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: 1.5, color: "#6A6A5A", marginBottom: 6 }}>Mediums</div>
@@ -251,14 +301,18 @@ export default function App() {
   const [selectedArtist, setSelectedArtist] = useState(null);
   const [mediumFilter, setMediumFilter] = useState("All");
   const [tierFilter, setTierFilter] = useState("All");
+  const [techMethodFilter, setTechMethodFilter] = useState("All");
+  const [taxonomyFilter, setTaxonomyFilter] = useState("All");
 
   const filteredArtists = useMemo(() => {
     return ARTISTS.filter(a => {
       if (mediumFilter !== "All" && !a.medium.includes(mediumFilter)) return false;
       if (tierFilter !== "All" && a.tier !== Number(tierFilter)) return false;
+      if (techMethodFilter !== "All" && !a.technicalMethods.includes(techMethodFilter)) return false;
+      if (taxonomyFilter !== "All" && !a.mediumTaxonomy.includes(taxonomyFilter)) return false;
       return true;
     });
-  }, [mediumFilter, tierFilter]);
+  }, [mediumFilter, tierFilter, techMethodFilter, taxonomyFilter]);
 
   const tooltipStyle = { backgroundColor: "#1A1A17", border: "1px solid rgba(232,168,56,0.2)", borderRadius: 6, fontSize: 12, color: "#B0ADA4" };
 
@@ -359,12 +413,29 @@ export default function App() {
                 <option value="1">Tier 1 — International</option>
                 <option value="2">Tier 2 — Emerging</option>
               </select>
+              <select value={taxonomyFilter} onChange={e => setTaxonomyFilter(e.target.value)}
+                style={{ background: "#1A1A17", border: "1px solid rgba(232,168,56,0.2)", borderRadius: 6, color: "#B0ADA4", padding: "6px 12px", fontSize: 12 }}>
+                <option value="All">All Taxonomy</option>
+                {MEDIUM_TAXONOMY.map(t => <option key={t} value={t}>{t}</option>)}
+              </select>
+              <select value={techMethodFilter} onChange={e => setTechMethodFilter(e.target.value)}
+                style={{ background: "#1A1A17", border: "1px solid rgba(124,158,178,0.2)", borderRadius: 6, color: "#B0ADA4", padding: "6px 12px", fontSize: 12 }}>
+                <option value="All">All Tech Methods</option>
+                {TECHNICAL_METHODS.map(m => <option key={m} value={m}>{m}</option>)}
+              </select>
               <select value={mediumFilter} onChange={e => setMediumFilter(e.target.value)}
                 style={{ background: "#1A1A17", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 6, color: "#B0ADA4", padding: "6px 12px", fontSize: 12 }}>
                 <option value="All">All Mediums</option>
                 {MEDIUMS.map(m => <option key={m} value={m}>{m}</option>)}
               </select>
               <span style={{ fontSize: 12, color: "#5A5A4A", marginLeft: 8 }}>{filteredArtists.length} artist{filteredArtists.length !== 1 ? "s" : ""}</span>
+              {(tierFilter !== "All" || taxonomyFilter !== "All" || techMethodFilter !== "All" || mediumFilter !== "All") && (
+                <button
+                  onClick={() => { setTierFilter("All"); setTaxonomyFilter("All"); setTechMethodFilter("All"); setMediumFilter("All"); }}
+                  style={{ background: "rgba(232,168,56,0.1)", border: "1px solid rgba(232,168,56,0.2)", borderRadius: 6, color: "#E8A838", padding: "6px 12px", fontSize: 11, cursor: "pointer" }}>
+                  Clear filters
+                </button>
+              )}
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 12 }}>
